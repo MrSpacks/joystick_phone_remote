@@ -1,9 +1,9 @@
 /*
   Hudební ovladač na joysticku — ESP32-C3 + BLE HID
   ---------------------------------------------------
-  Ovládání hudby na telefonu přes Bluetooth:
+  Ovládání hudby a hovorů na telefonu přes Bluetooth:
 
-    • Stisknutí tlačítka SW        -> Přehrát / Pozastavit
+    • Stisknutí tlačítka SW        -> Přehrát / Pozastavit / Přijmout hovor / Zavěsit
     • Joystick X doleva            -> Předchozí skladba
     • Joystick X doprava           -> Další skladba
     • Joystick Y nahoru            -> Zvýšení hlasitosti
@@ -37,7 +37,7 @@ const int LOOP_DELAY_MS = 50;
 // BLE klávesnice — název zařízení viditelný v telefonu
 BleKeyboard bleKeyboard("PhoneMediaJoystick", "xAI", 100);
 
-// Čas posledního stisknutí tlačítka (pro debounce)
+// Čas stisknutí tlačítka (pro debounce)
 unsigned long buttonPressStartMs = 0;
 
 // Předchozí stav tlačítka
@@ -85,24 +85,26 @@ void loop()
   // Stav tlačítka (LOW = stisknuto díky pull-up)
   bool buttonState = (digitalRead(PIN_SW) == LOW);
 
+  unsigned long now = millis();
+
   // ── Náběžná hrana tlačítka: zaznamenáme čas stisknutí ───────────────────
   if (buttonState && !lastButtonState)
   {
-    if (millis() - buttonPressStartMs > BUTTON_DEBOUNCE_MS)
-      buttonPressStartMs = millis();
+    if (now - buttonPressStartMs > BUTTON_DEBOUNCE_MS)
+      buttonPressStartMs = now;
   }
 
-  // ── Sestupná hrana tlačítka: odešleme Přehrát/Pozastavit ─────────────────
+  // ── Sestupná hrana tlačítka: přehrát/pozastavit, přijmout hovor nebo zavěsit
   if (!buttonState && lastButtonState)
   {
     bleKeyboard.write(KEY_MEDIA_PLAY_PAUSE);
-    Serial.println("MEDIA -> PŘEHRÁT/POZASTAVIT");
+    Serial.println("TLAČÍTKO -> PŘEHRÁT/POZASTAVIT / PŘIJMOUT-ZAVĚSIT HOVOR");
   }
 
   lastButtonState = buttonState;
 
   // ── Ovládání joystickem: přepínání skladeb a hlasitost ───────────────────
-  if (millis() - lastMoveTimeMs > REPEAT_DELAY_MS)
+  if (now - lastMoveTimeMs > REPEAT_DELAY_MS)
   {
     bool moved = false;
 

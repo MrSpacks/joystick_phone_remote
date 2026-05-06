@@ -1,18 +1,18 @@
 # Hudební ovladač — ESP32-C3 + Joystick + BLE
 
-Jednoduchý bezdrátový ovladač hudby pro telefon. Připojí se přes Bluetooth a ovládá přehrávač jako klávesnice — přepíná skladby, mění hlasitost a přehrává/pozastavuje.
+Jednoduchý bezdrátový ovladač hudby a hovorů pro telefon. Připojí se přes Bluetooth a ovládá telefon jako klávesnice — přepíná skladby, mění hlasitost, přehrává/pozastavuje a přijímá/ukončuje hovory.
 
 ---
 
 ## Jak to funguje
 
-| Akce s joystickem       | Co se stane v telefonu |
-| ----------------------- | ---------------------- |
-| Stisknutí tlačítka (SW) | Přehrát / Pozastavit   |
-| Joystick doleva         | Předchozí skladba      |
-| Joystick doprava        | Další skladba          |
-| Joystick nahoru         | Zvýšit hlasitost       |
-| Joystick dolů           | Snížit hlasitost       |
+| Akce s joystickem       | Co se stane v telefonu                          |
+| ----------------------- | ----------------------------------------------- |
+| Stisknutí tlačítka (SW) | Přehrát / Pozastavit / Přijmout hovor / Zavěsit |
+| Joystick doleva         | Předchozí skladba                               |
+| Joystick doprava        | Další skladba                                   |
+| Joystick nahoru         | Zvýšit hlasitost                                |
+| Joystick dolů           | Snížit hlasitost                                |
 
 ---
 
@@ -101,7 +101,7 @@ Pokud chcete vidět, co deska dělá v reálném čase (pro diagnostiku):
 
 1. Dole v modrém pruhu VS Code klikněte na ikonu zástrčky **Serial Monitor**
 2. Rychlost přenosu je nastavena na **115200 baud**
-3. V monitoru uvidíte zprávy jako `MEDIA -> DALŠÍ SKLADBA` při pohybu joystickem
+3. V monitoru uvidíte zprávy jako `MEDIA -> DALŠÍ SKLADBA` při pohybu joystickem nebo `TLAČÍTKO -> PŘEHRÁT/POZASTAVIT / PŘIJMOUT-ZAVĚSIT HOVOR` při stisku tlačítka
 
 ---
 
